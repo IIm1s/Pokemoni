@@ -1,11 +1,31 @@
 package Karlis_Sants;
 
-import java.util.ArrayList;
 import java.util.Random;
 
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 public class Pokedatnis {
+//	private static final String GIF_PATH = "pokecentrs.gif";
+//	 private static ImageIcon ieladetGifIkona() {
+//	        // Vispirms meklē blakus klasei (piem., src/bank/vault_hack.gif)
+//	        URL res = Pokedatnis.class.getResource(GIF_PATH);
+//	        if (res != null) {
+//	            return new ImageIcon(res);
+//	        }
+//	        // Tad meklē resursu saknes mapē
+//	        URL rootRes = SlepenaisTerminals.class.getResource("/" + GIF_PATH);
+//	        if (rootRes != null) {
+//	            return new ImageIcon(rootRes);
+//	        }
+//	        // Visbeidzot pārbauda, vai fails atrodas darba mapē
+//	        java.io.File localFile = new java.io.File(GIF_PATH);
+//	        if (localFile.exists()) {
+//	            return new ImageIcon(localFile.getAbsolutePath());
+//	        }
+//	        // Ja GIF nav atrasts, atgriež null — logs joprojām strādās bez attēla
+//	        return null;
+//	    }
 
 	public static void main(String[] args) {
 //https://pokemondb.net/pokedex/pikachu
@@ -22,9 +42,8 @@ public class Pokedatnis {
                 "Aplūkpot pokemona atributus",
                 "Izsaukt metodi",
                 "Uzsākt cīņu",
-                "Dzēst karti",
+                "-",
                 "Iziet",
-                "Slepenais",
             };
 
             choice = JOptionPane.showOptionDialog(
