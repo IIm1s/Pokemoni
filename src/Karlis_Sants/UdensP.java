@@ -1,4 +1,4 @@
-package uzvards1_uzvards2;
+package Karlis_Sants;
 
 // ============================================================================
 // UDENS TIPA APAKSKLASE: manto no Pokemons, realizē "Udens lielgabalu"

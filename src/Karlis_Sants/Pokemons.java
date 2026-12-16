@@ -1,4 +1,4 @@
-package uzvards1_uzvards2;
+package Karlis_Sants;
 
 import java.io.Serializable;
 
