@@ -1,6 +1,5 @@
 package Karlis_Sants;
 
-
 import javax.swing.*;
 import java.awt.*;
 import java.io.*;
@@ -183,7 +182,6 @@ public class Pokedatnis {
         Pokemons mansP = manaKomanda.get(idx);
         Pokemons pretinieks = generetPretinieku(mansP.getLimenis() + (turniraRezims ? turniraKarta - 1 : 0));
 
-        // Parāda VS animāciju pirms cīņas
         String virsraksts = turniraRezims ? "TURNĪRS - " + turniraKarta + ". KĀRTA" : "1V1 CĪŅA";
         JOptionPane.showMessageDialog(
             null,
@@ -257,7 +255,6 @@ public class Pokedatnis {
                 return true;
             }
 
-            // Pretinieka atbildes gājiens
             String pretZina;
             if (pretinieks.getEnergijaMP() >= 20 && new Random().nextBoolean()) {
                 pretZina = pretinieks.ipasaisUzbrukums(mansP);
@@ -280,14 +277,13 @@ public class Pokedatnis {
         return false;
     }
 
-    // --- CINAS PANELIS: izveido HP un MP joslas, GIF attēlus un cīņas ziņojumu lauku ---
+    // --- CINAS PANELIS: izveido HP un MP joslas, mērogotus GIF paneļus un ziņojumu lauku ---
     private static JPanel izveidotCinasPaneli(Pokemons mansP, Pokemons pretinieks, String zina) {
         JPanel galvenais = new JPanel(new BorderLayout(10, 10));
-        galvenais.setPreferredSize(new Dimension(540, 340));
+        galvenais.setPreferredSize(new Dimension(620, 380));
 
         JPanel arena = new JPanel(new GridLayout(1, 2, 20, 10));
 
-        // Kreisais bloks: spēlētāja Pokemons
         JPanel mansBloks = new JPanel();
         mansBloks.setLayout(new BoxLayout(mansBloks, BoxLayout.Y_AXIS));
         String mansStatuss = mansP.isParalizets() ? " [PARALIZĒTS]" : "";
@@ -297,15 +293,17 @@ public class Pokedatnis {
         mansHP.setValue(mansP.getDziviba());
         mansHP.setString("HP: " + mansP.getDziviba() + "/" + mansP.getMaxDziviba());
         mansHP.setStringPainted(true);
+        mansHP.setMaximumSize(new Dimension(Integer.MAX_VALUE, 22));
         mansHP.setForeground(new Color(46, 204, 113));
 
         JProgressBar mansMP = new JProgressBar(0, mansP.getMaxEnergijaMP());
         mansMP.setValue(mansP.getEnergijaMP());
         mansMP.setString("MP: " + mansP.getEnergijaMP() + "/" + mansP.getMaxEnergijaMP());
         mansMP.setStringPainted(true);
+        mansMP.setMaximumSize(new Dimension(Integer.MAX_VALUE, 22));
         mansMP.setForeground(new Color(52, 152, 219));
 
-        JLabel mansAttels = new JLabel(ieladetIkonu(mansP.getAttelaCels()));
+        MerogotsGifPanelis mansAttels = new MerogotsGifPanelis(mansP.getAttelaCels(), 150, 150);
         mansAttels.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         mansBloks.add(mansHP);
@@ -314,7 +312,6 @@ public class Pokedatnis {
         mansBloks.add(Box.createVerticalStrut(10));
         mansBloks.add(mansAttels);
 
-        // Labais bloks: pretinieka Pokemons
         JPanel pretBloks = new JPanel();
         pretBloks.setLayout(new BoxLayout(pretBloks, BoxLayout.Y_AXIS));
         String pretStatuss = pretinieks.isParalizets() ? " [PARALIZĒTS]" : "";
@@ -324,15 +321,17 @@ public class Pokedatnis {
         pretHP.setValue(pretinieks.getDziviba());
         pretHP.setString("HP: " + pretinieks.getDziviba() + "/" + pretinieks.getMaxDziviba());
         pretHP.setStringPainted(true);
+        pretHP.setMaximumSize(new Dimension(Integer.MAX_VALUE, 22));
         pretHP.setForeground(new Color(231, 76, 60));
 
         JProgressBar pretMP = new JProgressBar(0, pretinieks.getMaxEnergijaMP());
         pretMP.setValue(pretinieks.getEnergijaMP());
         pretMP.setString("MP: " + pretinieks.getEnergijaMP() + "/" + pretinieks.getMaxEnergijaMP());
         pretMP.setStringPainted(true);
+        pretMP.setMaximumSize(new Dimension(Integer.MAX_VALUE, 22));
         pretMP.setForeground(new Color(52, 152, 219));
 
-        JLabel pretAttels = new JLabel(ieladetIkonu(pretinieks.getAttelaCels()));
+        MerogotsGifPanelis pretAttels = new MerogotsGifPanelis(pretinieks.getAttelaCels(), 150, 150);
         pretAttels.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         pretBloks.add(pretHP);
@@ -476,7 +475,7 @@ public class Pokedatnis {
         JOptionPane.showMessageDialog(null, vards + " pievienots tavai komandai!");
     }
 
-    // --- KOMANDAS APLUKOSANA UN METOZU IZSAUKSHANA (dziedēšana, attīstīšana) ---
+    // --- KOMANDAS APLUKOSANA UN METOZU IZSAUKSHANA ---
     private static void aplukotKomandu() {
         if (manaKomanda.isEmpty()) {
             JOptionPane.showMessageDialog(null, "Komanda ir tukša!");
@@ -579,5 +578,34 @@ public class Pokedatnis {
             return new ImageIcon();
         }
         return new ImageIcon(cels);
+    }
+
+    // --- PALĪGKLASE: mērogo GIF uz norādīto izmēru, saglabājot kustību ---
+    private static class MerogotsGifPanelis extends JPanel {
+        private final ImageIcon ikona;
+        private final int platums;
+        private final int augstums;
+
+        public MerogotsGifPanelis(String cels, int platums, int augstums) {
+            this.ikona = new File(cels).exists() ? new ImageIcon(cels) : new ImageIcon();
+            this.platums = platums;
+            this.augstums = augstums;
+            setPreferredSize(new Dimension(platums, augstums));
+            setMinimumSize(new Dimension(platums, augstums));
+            setMaximumSize(new Dimension(platums, augstums));
+            setOpaque(false);
+            this.ikona.setImageObserver(this);
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            Image img = ikona.getImage();
+            if (img != null) {
+                Graphics2D g2 = (Graphics2D) g;
+                g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                g2.drawImage(img, 0, 0, platums, augstums, this);
+            }
+        }
     }
 }
