@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 // ============================================================================
 // ABSTRAKTA BAZES KLASE: apraksta kopigo katram Pokemonam un nodrosina
-// iekapsulesanu, abstrakcijas un polimorfisma pamatprincipus.
+// iekapsulesanu, abstrakcijas un polimorfismu.
 // ============================================================================
 public abstract class Pokemons implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -94,7 +94,7 @@ public abstract class Pokemons implements Serializable {
         return false;
     }
 
-    // --- GETERI UN SETERI: drosha piekluve iekapsuletajiem laukiem ---
+    // --- GET UN SET: drosa piekluve iekapsuletajiem laukiem ---
     public void setParalizets(boolean paralizets) {
         this.paralizets = paralizets;
     }

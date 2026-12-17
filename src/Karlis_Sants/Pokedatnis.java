@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 // ============================================================================
-// GALVENA KLASE (MAIN): nodrošina JOptionPane lietotāja saskarni, 1v1 cīņas,
+// GALVENA KLASE (MAIN) 1v1 cīņas,
 // ķeršanu ar Pokeball GIF, turnīru, Pokecentru un datu saglabāšanu/ielādi.
 // ============================================================================
 public class Pokedatnis {
@@ -45,7 +45,7 @@ public class Pokedatnis {
     // --- GALVENA IZVĒLNE UN PROGRAMMAS DZĪVES CIKLS ---
     public static void main(String[] args) {
         ieladetDatus();
-
+        //Pieliek default komandu
         if (manaKomanda.isEmpty()) {
             manaKomanda.add(new ElektriskaisP("Pikachu", "Spēlētājs", 3, "atteli/pikachu.gif"));
             manaKomanda.add(new UdensP("Squirtle", "Spēlētājs", 3, "atteli/squirtle.gif"));
@@ -130,12 +130,12 @@ public class Pokedatnis {
             ieladetIkonu("atteli/vs.gif")
         );
 
-        for (int karda = 1; karda <= 3; karda++) {
-            boolean uzvarejaKardu = uzsakt1v1Cinu(true, karda);
-            if (!uzvarejaKardu) {
+        for (int karta = 1; karta <= 3; karta++) {
+            boolean uzvarejaKartu = uzsakt1v1Cinu(true, karta);
+            if (!uzvarejaKartu) {
                 JOptionPane.showMessageDialog(
                     null,
-                    "Turnīrs noslēdzās " + karda + ". kārtā.",
+                    "Turnīrs noslēdzās " + karta + ". kārtā.",
                     "Turnīra beigas",
                     JOptionPane.PLAIN_MESSAGE,
                     ieladetIkonu("atteli/loss.gif")
